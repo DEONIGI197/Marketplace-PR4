@@ -1,0 +1,66 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:Marketplace.Wpf.ViewModels"
+                    xmlns:conv="clr-namespace:Marketplace.Wpf.Converters"
+                    xmlns:h="clr-namespace:Marketplace.Wpf.Infrastructure">
+    <DataTemplate DataType="{x:Type vm:CartViewModel}">
+        <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Text="Корзина" Style="{DynamicResource Heading}"/>
+
+            <Border DockPanel.Dock="Bottom" Style="{DynamicResource Card}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="Оформить заказ" Style="{DynamicResource PrimaryButton}" Command="{Binding CheckoutCommand}"/>
+                    <Button DockPanel.Dock="Right" Content="Продолжить покупки" Command="{Binding ContinueCommand}"/>
+                    <TextBlock VerticalAlignment="Center" FontSize="20" FontWeight="Bold"
+                               Text="{Binding Total, StringFormat='Итого: {0:N2} ₽'}"/>
+                </DockPanel>
+            </Border>
+
+            <Grid>
+                <TextBlock Text="Корзина пуста" FontSize="18" Foreground="{DynamicResource MutedBrush}" Margin="8"
+                           Visibility="{Binding IsEmpty, Converter={x:Static conv:BoolToVisibilityConverter.Normal}}"/>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Items}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{DynamicResource Card}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="80"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Image Height="64" Stretch="Uniform"
+                                               Source="{Binding ImagePath, Converter={x:Static conv:ImageUrlConverter.Instance}}"/>
+                                        <StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding ProductName}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding UnitPrice, StringFormat={}{0:N2} ₽ за шт.}" Foreground="{DynamicResource MutedBrush}"/>
+                                            <TextBlock Text="{Binding ProblemText}" Foreground="{DynamicResource DangerBrush}"
+                                                       Visibility="{Binding HasProblem, Converter={x:Static conv:BoolToVisibilityConverter.Normal}}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Content="−" Padding="11,4"
+                                                    Command="{Binding DataContext.DecreaseCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}"/>
+                                            <TextBlock Text="{Binding Quantity}" Width="30" TextAlignment="Center" VerticalAlignment="Center" FontSize="16"/>
+                                            <Button Content="+" Padding="11,4"
+                                                    Command="{Binding DataContext.IncreaseCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="3" Text="{Binding LineTotal, StringFormat={}{0:N2} ₽}" FontWeight="Bold" FontSize="16"
+                                                   VerticalAlignment="Center" TextAlignment="Right" Margin="0,0,10,0"/>
+                                        <Button Grid.Column="4" Content="Удалить" Style="{DynamicResource DangerButton}" VerticalAlignment="Center"
+                                                Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                CommandParameter="{Binding}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </DockPanel>
+    </DataTemplate>
+</ResourceDictionary>
