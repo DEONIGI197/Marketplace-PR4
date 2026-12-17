@@ -47,12 +47,12 @@ public class CartService(AppDbContext db)
 
         var cart = await GetOrCreateAsync(userId);
         var item = cart.Items.FirstOrDefault(i => i.ProductId == productId);
-        var newQuantity = (item?.Quantity ?? 0) + quantity;
+        var current = item?.Quantity ?? 0;
 
-        // Нельзя положить в корзину больше, чем есть на складе (никаких 1488 клавиатур при остатке 3).
-        if (newQuantity > product.Stock)
+        if (quantity > product.Stock - current)
             throw new ApiException($"На складе только {product.Stock} шт.");
 
+        var newQuantity = current + quantity;
         if (item == null) cart.Items.Add(new CartItem { ProductId = productId, Quantity = newQuantity });
         else item.Quantity = newQuantity;
 
@@ -86,3 +86,4 @@ public class CartService(AppDbContext db)
         await db.SaveChangesAsync();
     }
 }
+
