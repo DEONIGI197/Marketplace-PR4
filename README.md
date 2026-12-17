@@ -3,32 +3,10 @@
 Мини-маркетплейс из трёх частей: **БД (3НФ) → REST API (ASP.NET Core) → WPF-клиент (MVVM)**.
 WPF не обращается к БД напрямую, все данные и все правила идут через API.
 
-## Запуск
+**Выполнили студенты группы 4ИСИП-323**
 
-Нужны: .NET 8 SDK, Windows (для WPF), Visual Studio 2022 или `dotnet` CLI.
-
-1. Запустить API (создаст `marketplace.db` и заполнит тестовыми данными):
-   ```
-   cd Marketplace.Api
-   dotnet run
-   ```
-   Swagger откроется на http://localhost:5080/swagger
-2. Запустить клиент (при запущенном API):
-   ```
-   cd Marketplace.Wpf
-   dotnet run
-   ```
-   В Visual Studio: *Solution → Configure Startup Projects → Multiple startup projects*, оба проекта в `Start`.
-
-| Роль | Логин | Пароль |
-|---|---|---|
-| Администратор | `admin` | `admin123` |
-| Пользователь | зарегистрируйтесь в приложении | |
-
-Если меняете сущности в `Models` — удалите файл `marketplace.db`: БД создаётся через `EnsureCreated` один раз (для настоящих миграций добавьте пакет `Microsoft.EntityFrameworkCore.Design` и используйте `dotnet ef migrations`).
-
-Адрес API для клиента — константа `BaseUrl` в `Marketplace.Wpf/Infrastructure/ApiClient.cs`.
-Для SQL Server/PostgreSQL замените провайдер в `Program.cs` и строку подключения, и уберите `HasConversion<double>()` в `AppDbContext`.
+- Быков Денис Александрович ([@DEONIGI197](https://github.com/DEONIGI197))
+- Седиков Артем Михайлович ([@crysis064](https://github.com/crysis064))
 
 ## Схема БД (3НФ)
 
