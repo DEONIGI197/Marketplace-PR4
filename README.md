@@ -79,5 +79,3 @@ admin: `POST|PUT /api/products`, `POST|PUT|DELETE /api/categories`, `GET /api/pi
 | `Services` (хеш, JWT, корзина, заказы) | `ViewModels`: каталог, товар, корзина, избранное |
 | `Controllers`, `Program.cs`, Swagger | `ViewModels`: оформление, заказы, `AdminViewModel` |
 | | `Views` (XAML), стили |
-
-Третьему участнику можно отдать админку (`AdminViewModel` + `AdminView.xaml`) и ПВЗ/категории на стороне API.
